@@ -541,6 +541,14 @@ h2{font-weight:700;line-height:1.1}
 .nt td{padding:8px 10px;border-bottom:1px solid var(--ink);vertical-align:top}.nt td.k{font-weight:700}
 .nt tr:last-child td{border-bottom:0}
 @media(max-width:600px){.ntw .nt.stack,.ntw .nt.stack tbody{display:block}.nt.stack thead{display:none}.nt.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--ink)}.nt.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.4em}.nt.stack td::before{content:attr(data-l);float:inline-start;width:7.6em;margin-inline-start:-8em;font-size:13px;color:var(--muted)}}
+
+/* lịch sử ngày đã làm */
+.hist{margin:12px 0 4px}.hist .hh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}.hist .hh span{color:var(--muted)}
+.hist ol{list-style:none;margin:8px 0 0;padding:0;display:flex;gap:3px;align-items:flex-end}
+.hist li{flex:1;min-width:0;max-width:44px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--muted)}
+.hist li em{font-style:normal;height:13px}.hist li i{display:flex;align-items:flex-end;width:100%;height:46px;border-bottom:2px solid var(--line2)}
+.hist li u{display:block;width:100%;background:var(--form);border-radius:3px 3px 0 0}.hist li.td{color:var(--ink);font-weight:700}
+.hist0{border:1px dashed var(--line2);border-radius:10px;padding:10px 12px}
 </style>
 <header class="top">
   <div class="wrap">
@@ -1299,7 +1307,7 @@ function dayTop(){
   return `<div class="dtop">
    <div class="dring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="none" stroke="var(--line2)" stroke-width="5"/><circle cx="22" cy="22" r="19" fill="none" stroke="var(--form)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${2*Math.PI*19*Math.min(1,n?done/n:1)} 999" transform="rotate(-90 22 22)"/></svg><div><b>${done}/${n}</b><span>câu hôm nay · ${done?pct(right,done)+'% đúng':'chưa làm'}</span></div></div>
    <div class="dstat"><div><b>🔥 ${st}</b><span>ngày liền</span></div><div><b>${fc==null?'—':fc.toFixed(1)}</b><span>điểm dự kiến</span></div><div><b>${nk}<small>/${CH.length}</small></b><span>chiêu đã thuộc</span></div><button id="exDate" class="dexam">${cd}</button></div>
-   <div class="dplan">${vineHTML()}<p>${pl}</p>${roadHTML()}</div></div>`;
+   <div class="dplan">${vineHTML()}${histHTML()}<p>${pl}</p>${roadHTML()}</div></div>`;
 }
 // bảng lộ trình từng ngày: chiêu chưa học chia đều, 3 ngày cuối nước rút
 function roadHTML(){
@@ -1308,6 +1316,16 @@ function roadHTML(){
   for(let d=today;d<ex;d++){let t;if(d<=P_.last&&k<left.length){const L=left.slice(k,k+P_.per);k+=L.length;const tc=[...new Set(L.map(i=>CH[i].tier))].join();t=`${L.length} chiêu mới · tủ ${tc}`}else if(d>=ex-SPRINT)t=d===ex-1?'Lướt Tủ S + luật vàng, ngủ sớm':'Thi thử 40 câu + cày Sổ đen';else t='Ôn đến hạn + thi thử';
     rows.push(`<tr class="${d===today?'on':''}"><td class="mono">${fmtD(d)}</td><td>${t}</td></tr>`)}
   return `<details class="road"><summary>🗺 Lộ trình từng ngày tới ${fmtD(ex)}</summary><table>${rows.join('')}<tr><td class="mono">${fmtD(ex)}</td><td><b>THI · mục tiêu 10</b></td></tr></table></details>`;
+}
+// các ngày đã làm: số câu mỗi ngày + % đúng
+function histHTML(){
+  const today=DAYN(),ds=Object.keys(ST.log).map(Number).filter(d=>ST.log[d].n>0);
+  if(!ds.length)return Object.keys(ST.sr).length?'':'<p class="hist0"><b>Máy này chưa có tiến độ.</b> Nếu đã học ở máy khác: bên đó bấm <b>📲 Chuyển tiến độ</b> ở cuối trang, rồi mở link trên máy này.</p>';
+  const from=Math.max(Math.min(...ds),today-20),days=[];for(let d=from;d<=today;d++)days.push(d);
+  const max=Math.max(20,...days.map(d=>ST.log[d]?ST.log[d].n:0));
+  const n=ds.reduce((s,d)=>s+ST.log[d].n,0),r=ds.reduce((s,d)=>s+ST.log[d].r,0);
+  return `<div class="hist"><div class="hh"><b>📈 Đã làm</b><span>${n} câu · ${pct(r,n)}% đúng · ${ds.length} ngày</span></div><ol>${days.map(d=>{const x=ST.log[d]||{n:0,r:0};
+    return `<li class="${d===today?'td':''}" title="${fmtD(d)}: ${x.n} câu${x.n?', đúng '+x.r:''}"><em>${x.n||''}</em><i><u style="height:${x.n/max*100}%"></u></i><span>${new Date(d*864e5).getUTCDate()}</span></li>`}).join('')}</ol></div>`;
 }
 function vineHTML(){
   const today=DAYN(),ex=examDay();if(ex<today)return '';const P_=plan(),from=Math.max(Math.min(ST.cfg.start||today,today),ex-16);
