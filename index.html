@@ -903,6 +903,7 @@ for(const [id,m,s,n] of [
   if(x.px&&id==='heraclit-philosophos')x.px={kw:'Triết gia',pick:'Người nghiên cứu về bản chất của sự vật',d:['Người đi tìm chân lý','Người xây dựng tri thức chung nhất','Người tuyên truyền tư tưởng nhân loại'],bay:'“Người đi tìm chân lý” là bẫy.',meo:'Triết gia: bản chất của sự vật.'};
   else if(x.px&&id==='thay-doi-luong-dan-den-chat')x.px={kw:'Không phải mọi thay đổi về lượng đều',pick:'Ngay lập tức thay đổi về chất',d:['Có tính khách quan','Diễn ra trong vận động','Gắn liền với một chất nhất định'],bay:'Đọc cả câu phủ định.',meo:'Trong độ thì chất chưa đổi.'};
   else delete x.px}
+VIS[94]=Object.assign(VIS[94],{n:[{e:'🏛️',t:'Hêraclit',s:'dùng từ “triết gia” đầu tiên'},{e:'🔦',t:'Người nghiên cứu bản chất của sự vật',s:'nguyên văn giáo trình',k:true}],hook:'Hêraclit soi đèn vào sự vật để nhìn ra bản chất bên trong.',trap:'“Người đi tìm chân lý” là bẫy.'});
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2254,7 +2255,7 @@ $('#nConf').textContent=D.stats.conflicts;
 $('#srcList').innerHTML=D.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} <span class="mono">(${s.n})</span></a>`).join('');
 buildMeo();buildForms();buildDiag();renderG();meter();route();
 
-syncStart();sndUI();document.getElementById("sync").insertAdjacentHTML("beforeend","<div class=verx>Bản cập nhật 08:48 22-12</div>");
+syncStart();sndUI();document.getElementById("sync").insertAdjacentHTML("beforeend","<div class=verx>Bản cập nhật 08:50 22-12</div>");
 </script>
 
 
